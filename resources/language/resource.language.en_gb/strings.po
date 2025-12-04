@@ -1156,3 +1156,7 @@ msgstr "Hide number of items to show on entry title"
 msgctxt "#30454"
 msgid " - Totally Unwatched"
 msgstr " - Totally Unwatched"
+
+msgctxt "#30455"
+msgid "Video codec"
+msgstr "Video cocec"

@@ -1260,6 +1260,7 @@ def get_play_url(media_source, play_session_id, channel_id=None):
         audio_bitrate = int(audio_playback_bitrate) * 1000
         audio_max_channels = settings.getSetting("audio_max_channels")
         playback_video_force_8 = settings.getSetting("playback_video_force_8") == "true"
+        video_codec = settings.getSetting("video_codec")
 
         transcode_params = {
             "MediaSourceId": item_id,
@@ -1267,7 +1268,7 @@ def get_play_url(media_source, play_session_id, channel_id=None):
             "PlaySessionId": play_session_id,
             "api_key": user_token,
             "SegmentContainer": "ts",
-            "VideoCodec": "h264",
+            "VideoCodec": video_codec,
             "VideoBitrate": bitrate,
             "MaxWidth": playback_max_width,
             "AudioCodec": audio_codec,
@@ -1536,6 +1537,8 @@ def get_item_playback_info(item_id, force_transcode):
 
     audio_bitrate = int(audio_playback_bitrate) * 1000
 
+    video_codec = settings.getSetting("video_codec")
+
     profile = {
         "Name": "Kodi",
         "MaxStaticBitrate": bitrate,
@@ -1551,7 +1554,7 @@ def get_item_playback_info(item_id, force_transcode):
                 "Protocol": "hls",
                 "Type": "Video",
                 "AudioCodec": audio_codec,
-                "VideoCodec": "h264",
+                "VideoCodec": video_codec,
                 "MaxAudioChannels": audio_max_channels
             },
             {
@@ -1651,7 +1654,7 @@ def get_item_playback_info(item_id, force_transcode):
         profile['CodecProfiles'].append(
             {
                 "Type": "Video",
-                "Codec": "h264",
+                "Codec": video_codec,
                 "Conditions": [
                     {
                         "Condition": "LessThanEqual",
